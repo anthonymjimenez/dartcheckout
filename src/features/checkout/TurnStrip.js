@@ -4,8 +4,14 @@ import { describeEvent } from "./describe";
 import "./TurnStrip.css";
 
 // Always the same height, so the board doesn't move between taps.
-const TurnStrip = ({ turn, onUndo }) => {
-  const { thrown, darts, previous } = turn;
+// A match passes its own message and undo, having its own idea of both.
+const TurnStrip = ({
+  turn,
+  onUndo,
+  canUndo = Boolean(turn.previous),
+  message = describeEvent(turn),
+}) => {
+  const { thrown, darts } = turn;
   // Darts thrown before the player opened the app still count.
   const unseen = DARTS_PER_TURN - darts - thrown.length;
   const slots = [
@@ -23,9 +29,9 @@ const TurnStrip = ({ turn, onUndo }) => {
         ))}
       </ol>
       <p className="turn__event" role="status">
-        {describeEvent(turn)}
+        {message}
       </p>
-      <button type="button" className="button turn__undo" disabled={!previous} onClick={onUndo}>
+      <button type="button" className="button turn__undo" disabled={!canUndo} onClick={onUndo}>
         Undo
       </button>
     </div>

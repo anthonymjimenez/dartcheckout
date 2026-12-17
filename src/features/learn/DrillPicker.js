@@ -12,7 +12,7 @@ const DrillPicker = ({ activeId, onStart }) => {
 
   return (
     <div className="drills">
-      <h2 className="eyebrow">Random drill</h2>
+      <h2 className="eyebrow">Random quiz</h2>
       <div className="drills__options">
         {DRILLS.map((drill) => (
           <button

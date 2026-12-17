@@ -26,12 +26,12 @@ const Keypad = ({ darts = DARTS_PER_TURN, onSubmit, onCancel }) => {
   return (
     <section className="keypad" aria-label="Enter your score">
       <div className="keypad__heading">
-        <h1 className="eyebrow">You’re on</h1>
+        <h1 className="eyebrow">What do you have left?</h1>
         <button type="button" className="button" onClick={onCancel}>
           Cancel
         </button>
       </div>
-      <output className="keypad__entry">{entry || "–"}</output>
+      <output className="keypad__entry">{entry || "\u00a0"}</output>
       <p className="note">
         {!entry || valid ? "Type the score you have left" : `Enter a score from ${MIN_SCORE} to ${MAX_SCORE}`}
       </p>

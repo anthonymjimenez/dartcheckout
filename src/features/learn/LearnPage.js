@@ -4,6 +4,7 @@ import { findRange } from "../../data";
 import { DARTS_PER_TURN } from "../../domain/rules";
 import Browse from "./Browse";
 import Lesson from "./Lesson";
+import QuizHeader from "./QuizHeader";
 import RangeNav from "./RangeNav";
 import { learnPath } from "./learnPath";
 import { readLesson, scoresIn } from "./lessons";
@@ -21,6 +22,13 @@ const LearnPage = () => {
   const [drill, setDrill] = useState(null);
   // Counts questions, so a repeated score still starts unanswered.
   const [round, setRound] = useState(0);
+  const [tally, setTally] = useState({ correct: 0, answered: 0 });
+
+  const mark = (right) =>
+    setTally(({ correct, answered }) => ({
+      correct: correct + (right ? 1 : 0),
+      answered: answered + 1,
+    }));
 
   const ask = (nextScore, nextDarts) => {
     setRound((count) => count + 1);
@@ -53,6 +61,7 @@ const LearnPage = () => {
 
   return (
     <div className="learn">
+      <QuizHeader {...tally} />
       <RangeNav current={range} onPick={pickRange} />
       <Lesson
         key={`${score}/${darts}/${round}`}
@@ -60,9 +69,11 @@ const LearnPage = () => {
         darts={darts}
         range={range}
         drill={drill}
+        onAnswer={mark}
         onNext={next}
       />
       <Browse
+        range={range}
         scores={scoresIn(range, darts)}
         current={score}
         drill={drill}

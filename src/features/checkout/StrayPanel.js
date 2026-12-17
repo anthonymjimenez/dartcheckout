@@ -10,17 +10,22 @@ const Mark = ({ outcome }) => (
   </span>
 );
 
-const LandingRow = ({ landing, analysis, onLand }) => {
+const LandingRow = ({ landing, analysis, onLand, followUp }) => {
   const { dart, left, outcome } = landing;
   const showsLeft = outcome !== "out" && outcome !== "bust";
 
   return (
     <li>
-      <button type="button" className="strays__row" onClick={() => onLand(dart, centreOf(dart))}>
+      <button
+        type="button"
+        className="strays__row"
+        disabled={!onLand}
+        onClick={() => onLand(dart, centreOf(dart))}
+      >
         <Mark outcome={outcome} />
         <span className="strays__dart">{shortName(dart)}</span>
         <span className="strays__left">{showsLeft && `${left} left`}</span>
-        <span className="strays__next">{describeFollowUp(landing, analysis)}</span>
+        <span className="strays__next">{followUp(landing, analysis)}</span>
       </button>
     </li>
   );
@@ -38,9 +43,14 @@ const SinglesGroup = ({ outcome, landings }) => (
   </li>
 );
 
-const StrayPanel = ({ analysis, onLand }) => {
+const StrayPanel = ({
+  analysis,
+  onLand,
+  summary = summarise(analysis),
+  followUp = describeFollowUp,
+}) => {
   const { landings, wide } = analysis;
-  const { count, text, detail } = summarise(analysis);
+  const { count, text, detail } = summary;
 
   // A bull shot has 20 possible singles, so those are grouped by outcome.
   const grouped = (landing) => wide && parseDart(landing.dart).bed === "S";
@@ -64,7 +74,7 @@ const StrayPanel = ({ analysis, onLand }) => {
       </div>
       <ul className="strays__list">
         {rows.map((landing, index) => (
-          <LandingRow key={index} landing={landing} analysis={analysis} onLand={onLand} />
+          <LandingRow key={index} landing={landing} analysis={analysis} onLand={onLand} followUp={followUp} />
         ))}
         {groups.map((group) => (
           <SinglesGroup key={group.outcome} {...group} />

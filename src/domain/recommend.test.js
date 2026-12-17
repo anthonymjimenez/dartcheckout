@@ -53,3 +53,10 @@ test("with two darts the advice changes", () => {
 test("45 goes S13 D16", () => {
   expect(getShots(45, 3)[0].path).toEqual(["S13", "D16"]);
 });
+
+test("a two dart safety is never offered with three darts", () => {
+  const offered = SCORES.filter((score) =>
+    getShots(score, 3).some(({ source }) => source === SHOT_TYPES.safety.label)
+  );
+  expect(offered).toEqual([]);
+});

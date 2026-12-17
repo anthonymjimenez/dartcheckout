@@ -14,7 +14,7 @@ const RangeNav = ({ current, onPick }) => {
 
   return (
     <nav className="ranges" aria-label="Ranges">
-      <h2 className="eyebrow ranges__title">Ranges</h2>
+      <h2 className="eyebrow ranges__title">Quiz range</h2>
       <div className="ranges__list" ref={list}>
         {RANGES.map((range) => (
           <button key={range.min} type="button" aria-pressed={range === current} onClick={() => onPick(range)}>

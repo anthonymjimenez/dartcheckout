@@ -35,3 +35,27 @@
   height: 64px;
   font-size: 26px;
 }
+
+/* On a short phone the button must stay above the tab bar. */
+@media (max-height: 620px) {
+  .keypad {
+    gap: 6px;
+    padding: 8px 20px;
+  }
+
+  .keypad__entry {
+    font-size: 54px;
+  }
+
+  .keypad__keys {
+    gap: 6px;
+  }
+
+  .keypad__keys button {
+    height: 44px;
+  }
+
+  .keypad__submit {
+    height: 52px;
+  }
+}

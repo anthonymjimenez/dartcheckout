@@ -2,8 +2,8 @@ import { getCheckout, SHOT_TYPES } from "../data";
 import { isDouble, valueOf } from "./darts";
 import { memoize } from "./memoize";
 import { computeRoute } from "./outs";
-import { MIN_SCORE } from "./rules";
-import { findSetupAim } from "./setup";
+import { DARTS_PER_TURN, MIN_SCORE } from "./rules";
+import { DEFAULT_SCORING_NUMBER, findSetup } from "./setup";
 
 /**
  * @typedef {object} Recommendation
@@ -16,11 +16,12 @@ import { findSetupAim } from "./setup";
 
 const { practical, professional, alternative, safety } = SHOT_TYPES;
 
-// Which kind of book entry to trust first, by darts in hand.
+// The kinds of book entry offered with each number of darts in hand, best first.
+// A two dart safety isn't offered with three.
 const PRIORITY = {
   1: [practical, professional, safety, alternative],
   2: [safety, practical, alternative, professional],
-  3: [practical, professional, safety, alternative],
+  3: [practical, professional, alternative],
 };
 
 const DART_PATTERN = /SB|DB|[SDT]\d+/g;
@@ -86,21 +87,29 @@ export const findOut = memoize((score, darts) => {
   );
 });
 
-/** @returns {Recommendation[]} Never empty for a playable score. */
-export const getShots = memoize((score, darts) => {
+/**
+ * @param home The number the player scores on, when there's nothing to finish.
+ * @returns {Recommendation[]} Never empty for a playable score.
+ */
+export const getShots = memoize((score, darts, home = DEFAULT_SCORING_NUMBER) => {
   const fromBook = getBookShots(score, darts);
   if (fromBook.length) return fromBook;
 
   const out = findOut(score, darts);
   if (out) return [out];
 
-  const aim = findSetupAim(score, darts);
+  const { aim, reason } = findSetup({
+    score,
+    darts,
+    home,
+    nextOut: () => findOut(score, DARTS_PER_TURN),
+  });
   return [
     {
       aims: [aim],
       path: [aim],
       source: "No out from here: set up",
-      note: "",
+      note: reason,
       setup: true,
     },
   ];

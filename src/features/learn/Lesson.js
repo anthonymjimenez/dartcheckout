@@ -2,16 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { formatRange } from "../../data";
 import { MISS, formatAims, longName } from "../../domain/darts";
-import { getShots } from "../../domain/recommend";
 import { analyseAim, summarise } from "../../domain/strays";
 import Dartboard from "../../shared/board/Dartboard";
 import { useTurn } from "../checkout/CheckoutProvider";
-import { scoresIn } from "./lessons";
-import { getChoices, getVerdict, isSameAim, shotFromAim } from "./quiz";
+import Question from "./Question";
+import Result from "./Result";
+import { findAnswer, getAnswers, getChoices, isSameAim, shotFromAim } from "./quiz";
 
-const IN_WORDS = { 2: "Two darts", 3: "Three darts" };
-
-const describeAim = (dart) => (dart === MISS ? "Off the board" : `Aim at ${longName(dart).toLowerCase()}`);
+const describeAim = (dart) =>
+  dart === MISS ? "Off the board" : `Answer ${longName(dart).toLowerCase()}`;
 
 const ComparedBoard = ({ title, side: { shot, analysis }, onAim }) => {
   const { count, unit } = summarise(analysis);
@@ -30,31 +29,32 @@ const ComparedBoard = ({ title, side: { shot, analysis }, onAim }) => {
   );
 };
 
-const Lesson = ({ score, darts, range, drill, onNext }) => {
+const Lesson = ({ score, darts, range, drill, onAnswer, onNext }) => {
   const navigate = useNavigate();
   const { actions } = useTurn();
-  const [choice, setChoice] = useState(null);
+  // The first pick is the one that's marked. After that, the boards are for exploring.
+  const [response, setResponse] = useState(null);
+  const [explored, setExplored] = useState(null);
 
-  const [answer] = getShots(score, darts);
+  const answers = getAnswers(score, darts);
   const withAnalysis = (shot) => ({ shot, analysis: analyseAim({ score, darts, aims: shot.aims }) });
 
-  const book = withAnalysis(answer);
-  const mine = choice && withAnalysis(choice);
-  const correct = choice && isSameAim(choice, answer);
-  const verdict = mine && getVerdict(mine, book);
-  const { count, text } = summarise(book.analysis);
+  const book = withAnalysis(response?.answer ?? answers[0]);
+  const compared = explored ?? response?.shot;
+  const showsOne = compared && isSameAim(compared, book.shot);
+
+  const answerWith = (shot) => {
+    const match = findAnswer(shot, answers);
+    setResponse({ shot, answer: match ?? answers[0], correct: Boolean(match) });
+    onAnswer(Boolean(match));
+  };
 
   const aimAt = (dart) => {
-    if (dart !== MISS) setChoice(shotFromAim(score, darts, dart));
+    if (dart === MISS) return;
+    const shot = shotFromAim(score, darts, dart);
+    if (response) setExplored(shot);
+    else answerWith(shot);
   };
-
-  const stateOf = (option) => {
-    if (!choice) return undefined;
-    if (isSameAim(option, answer)) return "answer";
-    return isSameAim(option, choice) ? "picked" : undefined;
-  };
-
-  const scores = scoresIn(range, darts);
 
   const openInCheckout = () => {
     actions.enterScore(score, darts);
@@ -63,30 +63,31 @@ const Lesson = ({ score, darts, range, drill, onNext }) => {
 
   return (
     <>
-      <section className="question">
-        <div className="question__prompt">
-          <p>{IN_WORDS[darts]}. Where do you aim first?</p>
-          <span>{drill ? `${drill.label} drill` : `${scores.indexOf(score) + 1} of ${scores.length}`}</span>
-        </div>
-        <h1 className="question__score">{score}</h1>
-        <div className="question__choices">
-          {getChoices(score, darts).map((option) => (
-            <button key={option.aims.join()} type="button" data-state={stateOf(option)} onClick={() => setChoice(option)}>
-              {formatAims(option.aims)}
-            </button>
-          ))}
-        </div>
-      </section>
+      <Question
+        score={score}
+        darts={darts}
+        topic={drill ? `Random: ${drill.label.toLowerCase()}` : `${formatRange(range)} range`}
+        choices={getChoices(score, darts)}
+        response={response}
+        onAnswer={answerWith}
+      />
 
-      <section className="study" aria-label="Where it can stray">
-        {choice ? (
+      <section className="study" aria-label="Board">
+        {response ? (
           <>
-            <div className={`compare${correct ? " compare--single" : ""}`}>
-              {!correct && <ComparedBoard title="Your aim" side={mine} onAim={aimAt} />}
-              <ComparedBoard title="The practical shot" side={book} onAim={aimAt} />
+            <div className={`compare${showsOne ? " compare--single" : ""}`}>
+              {!showsOne && (
+                <ComparedBoard
+                  title={explored ? "Also trying" : "Your answer"}
+                  side={withAnalysis(compared)}
+                  onAim={aimAt}
+                />
+              )}
+              <ComparedBoard title="Correct answer" side={book} onAim={aimAt} />
             </div>
             <p className="study__key">
-              Easy out: finishes this turn with no further treble or bull. Tap either board to try another aim.
+              Easy out: finishes this turn with no further treble or bull. Tap either board to see
+              how another aim compares. It won’t change your result.
             </p>
           </>
         ) : (
@@ -94,27 +95,21 @@ const Lesson = ({ score, darts, range, drill, onNext }) => {
             <Dartboard
               onDart={aimAt}
               describe={describeAim}
-              label={`Dartboard, ${score} left. Select where you would aim`}
-              hint="Pick a target, here or above, to see where its misses land"
+              label={`Dartboard, ${score} left. Select your answer`}
+              hint="Pick A, B or C, or tap your answer on the board"
             />
           </div>
         )}
       </section>
 
-      {verdict && (
-        <section className="answer" aria-live="polite">
-          <h2 className="answer__title">{verdict.title}</h2>
-          <p>{verdict.reason || `${count} ${text}.`}</p>
-          {answer.note && <p className="note">{answer.note}</p>}
-          <div className="answer__actions">
-            <button type="button" className="button button--primary" onClick={onNext}>
-              Next number
-            </button>
-            <button type="button" className="button" onClick={openInCheckout}>
-              Open in Checkout
-            </button>
-          </div>
-        </section>
+      {response && (
+        <Result
+          correct={response.correct}
+          mine={withAnalysis(response.shot)}
+          book={book}
+          onNext={onNext}
+          onOpen={openInCheckout}
+        />
       )}
 
       <section className="range-guide">

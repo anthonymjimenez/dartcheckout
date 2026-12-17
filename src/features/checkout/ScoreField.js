@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { MAX_SCORE, MIN_SCORE, isPlayableScore } from "../../domain/rules";
 import "./ScoreField.css";
 
@@ -11,7 +12,8 @@ const parseScore = (text) => {
   return digits ? Number(digits) : null;
 };
 
-const ScoreField = ({ score, compact, onChange, onOpenKeypad }) => {
+const ScoreField = ({ score, compact, label = "You’re on", onChange, onOpenKeypad }) => {
+  const [focused, setFocused] = useState(false);
   if (compact) {
     return (
       <div className="score score--compact">
@@ -29,12 +31,14 @@ const ScoreField = ({ score, compact, onChange, onOpenKeypad }) => {
   }
 
   // Zero is a game shot, which the turn strip explains.
-  const invalid = score !== null && score !== 0 && !isPlayableScore(score);
+  // A 1 being typed is usually the start of a bigger number.
+  const midEntry = focused && score === 1;
+  const invalid = score !== null && score !== 0 && !midEntry && !isPlayableScore(score);
 
   return (
     <div className="score">
       <label className="eyebrow" htmlFor="score">
-        You’re on
+        {label}
       </label>
       <div className="score__row">
         <input
@@ -42,9 +46,12 @@ const ScoreField = ({ score, compact, onChange, onOpenKeypad }) => {
           className="score__value"
           inputMode="numeric"
           autoComplete="off"
-          placeholder="–"
           value={score ?? ""}
-          onFocus={(event) => event.target.select()}
+          onFocus={(event) => {
+            setFocused(true);
+            event.target.select();
+          }}
+          onBlur={() => setFocused(false)}
           onChange={(event) => onChange(parseScore(event.target.value))}
         />
         <div className="score__steps">

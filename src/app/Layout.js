@@ -15,9 +15,12 @@ const Layout = ({ children }) => {
   return (
     <div className="layout">
       <header className="masthead">
-        <Link to="/" className="masthead__brand">
-          Dart Counter
-        </Link>
+        <div className="masthead__identity">
+          <Link to="/" className="masthead__brand">
+            Dart Counter
+          </Link>
+          <p className="masthead__tagline">Checkouts with room to miss</p>
+        </div>
         <nav className="tabs" aria-label="Main">
           {TABS.map(({ path, tab }) => (
             <NavLink key={path} to={path} end={path === "/"}>

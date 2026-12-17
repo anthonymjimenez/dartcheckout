@@ -1,21 +1,24 @@
-import { createContext, useContext, useMemo, useReducer } from "react";
+import { createContext, useContext, useMemo, useReducer, useState } from "react";
 import { getShots } from "../../domain/recommend";
 import { isPlayableScore } from "../../domain/rules";
 import { analyseAim } from "../../domain/strays";
 import { createTurn, isFinished, turnReducer } from "../../domain/turn";
 
-const INITIAL_SCORE = 68;
-
 const CheckoutContext = createContext(null);
 
-// Lives above the routes, so a trip to Learn doesn't lose your place.
+// Lives above the routes, so a trip to the quiz doesn't lose your place.
 export const CheckoutProvider = ({ children }) => {
-  const [turn, dispatch] = useReducer(turnReducer, INITIAL_SCORE, createTurn);
+  const [turn, dispatch] = useReducer(turnReducer, null, () => createTurn(null));
+  // The introduction shows until there's a first score, then stays out of the way.
+  const [started, setStarted] = useState(false);
 
   const actions = useMemo(
     () => ({
       land: (dart, point) => dispatch({ type: "land", dart, point }),
-      enterScore: (score, darts) => dispatch({ type: "enterScore", score, darts }),
+      enterScore: (score, darts) => {
+        dispatch({ type: "enterScore", score, darts });
+        if (isPlayableScore(score)) setStarted(true);
+      },
       setDarts: (darts) => dispatch({ type: "setDarts", darts }),
       undo: () => dispatch({ type: "undo" }),
       restart: () => dispatch({ type: "restart" }),
@@ -23,7 +26,7 @@ export const CheckoutProvider = ({ children }) => {
     []
   );
 
-  const value = useMemo(() => ({ turn, actions }), [turn, actions]);
+  const value = useMemo(() => ({ turn, started, actions }), [turn, started, actions]);
 
   return <CheckoutContext.Provider value={value}>{children}</CheckoutContext.Provider>;
 };

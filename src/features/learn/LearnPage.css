@@ -1,8 +1,9 @@
 .learn {
   display: grid;
   grid-template-columns: 190px minmax(300px, 370px) minmax(0, 1fr);
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   grid-template-areas:
+    "header header header"
     "ranges question study"
     "ranges answer study"
     "ranges browse study"
@@ -10,6 +11,40 @@
   align-items: start;
   gap: 16px 36px;
   padding: 26px var(--gutter) 24px;
+}
+
+.quiz-header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.quiz-header__title {
+  font: 700 44px/1.1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.quiz-header__how {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.quiz-header__tally {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: right;
+}
+
+.quiz-header__tally strong {
+  display: block;
+  color: var(--cream);
+  font: 700 36px/1.1 var(--font-display);
 }
 
 .ranges {
@@ -49,26 +84,24 @@
   min-width: 0;
 }
 
-.question__prompt {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+.question__topic {
   color: var(--muted);
-}
-
-.question__prompt p {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.question__prompt span {
-  font-size: 14px;
-  white-space: nowrap;
+  font-size: 15px;
 }
 
 .question__score {
+  font: 700 120px/1 var(--font-display);
+  white-space: nowrap;
+}
+
+.question__score span {
+  color: var(--muted);
+  font-size: 0.3em;
+}
+
+.question__prompt {
   padding: 8px 0 14px;
-  font: 700 150px/1 var(--font-display);
+  font: 600 21px/1.25 var(--font-body);
 }
 
 .question__choices {
@@ -79,18 +112,34 @@
 .question__choices button {
   flex: 1;
   min-width: 0;
-  height: 78px;
+  height: 88px;
   background: var(--panel);
-  font: 700 36px/1 var(--font-display);
+  font: 700 34px/1 var(--font-display);
+  white-space: nowrap;
 }
 
-.question__choices [data-state="picked"] {
-  border-color: var(--cream);
+.question__choices small {
+  display: block;
+  padding-bottom: 7px;
+  color: var(--muted);
+  font: 600 13px/1 var(--font-body);
 }
 
-.question__choices [data-state="answer"] {
+.question__choices [aria-disabled] {
+  cursor: default;
+}
+
+.question__choices [data-mark="correct"] {
   border-color: var(--felt);
   background: var(--felt);
+}
+
+.question__choices [data-mark="wrong"] {
+  border: 2px solid var(--bust);
+}
+
+.question__choices [data-mark] small {
+  color: var(--cream);
 }
 
 .study {
@@ -162,7 +211,16 @@
 }
 
 .answer__title {
+  color: var(--good);
   font: 700 32px/1.2 var(--font-display);
+}
+
+.answer[data-correct="false"] .answer__title {
+  color: var(--bust);
+}
+
+.answer__key strong {
+  font: 700 22px var(--font-display);
 }
 
 .answer__actions {
@@ -213,8 +271,9 @@
 @media (max-width: 1199px) {
   .learn {
     grid-template-columns: minmax(290px, 1fr) minmax(0, 1.25fr);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto auto auto auto 1fr;
     grid-template-areas:
+      "header header"
       "ranges ranges"
       "question study"
       "answer study"
@@ -243,13 +302,27 @@
   }
 
   .compare { gap: 12px; }
+  .question__choices button { font-size: clamp(22px, 3vw, 34px); }
+}
+
+/* On a short screen, keep Next question in view. */
+@media (min-width: 760px) and (max-height: 820px) {
+  .learn { row-gap: 10px; padding-top: 14px; }
+  .quiz-header { padding-bottom: 6px; }
+  .quiz-header__title { font-size: 32px; }
+  .quiz-header__how { font-size: 15px; }
+  .question__score { font-size: 84px; }
+  .question__prompt { padding: 4px 0 10px; font-size: 19px; }
+  .question__choices button { height: 70px; }
+  .answer { gap: 6px; font-size: 15px; }
+  .answer .note { font-size: 14px; }
 }
 
 @media (max-width: 759px) {
   .learn {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: "ranges" "question" "study" "answer" "browse" "guide";
+    grid-template-areas: "header" "ranges" "question" "answer" "study" "browse" "guide";
     gap: 12px;
     padding-top: 12px;
   }
@@ -261,19 +334,18 @@
     column-gap: 16px;
   }
 
-  .question__score {
-    order: -1;
-    padding: 0;
-    font-size: clamp(64px, 23vw, 92px);
-  }
+  .quiz-header { padding-bottom: 8px; }
+  .quiz-header__title { font-size: 28px; }
+  .quiz-header__how { font-size: 13px; }
+  .quiz-header__tally { font-size: 12px; }
+  .quiz-header__tally strong { font-size: 24px; }
+
+  .question__score { font-size: clamp(60px, 20vw, 80px); }
+  .question__topic { font-size: 13px; }
 
   .question__prompt {
-    display: block;
-  }
-
-  .question__prompt p {
-    color: var(--cream);
-    font-size: 19px;
+    padding: 0;
+    font-size: 18px;
   }
 
   .question__choices {
@@ -283,11 +355,12 @@
   }
 
   .question__choices button {
-    height: 62px;
-    font-size: 26px;
+    height: 70px;
+    font-size: clamp(19px, 6.7vw, 26px);
   }
 
-  .study__pick { --board-size: 300px; }
+  .question__choices small { font-size: 11px; }
+  .study__pick { --board-size: 270px; }
   .compare { --board-number-size: 24px; }
   .compare--single { grid-template-columns: minmax(0, 260px); }
 

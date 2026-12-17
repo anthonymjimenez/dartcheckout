@@ -27,6 +27,18 @@
   text-transform: uppercase;
 }
 
+.masthead__identity {
+  display: flex;
+  align-items: baseline;
+  gap: 0 14px;
+  min-width: 0;
+}
+
+.masthead__tagline {
+  color: var(--muted);
+  font-size: 15px;
+}
+
 .tabs {
   display: flex;
   gap: 4px;
@@ -67,12 +79,21 @@
   padding: 10px 6px;
 }
 
+@media (max-width: 899px) {
+  .masthead__identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .masthead__tagline { font-size: 13px; }
+}
+
 /* On a phone the tabs move to the bottom, under the thumb. */
 @media (max-width: 759px) {
   .layout { --tab-bar: calc(65px + env(safe-area-inset-bottom)); }
 
   .masthead { padding: 0; }
-  .masthead__brand { display: none; }
+  .masthead__identity { display: none; }
 
   .tabs {
     position: fixed;

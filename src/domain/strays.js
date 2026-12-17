@@ -41,6 +41,7 @@ export const landingsFor = memoize((...aims) => [
 export const OUTCOMES = {
   out: { mark: "★", label: "Game shot", alive: true, easy: true },
   good: { mark: "✓", label: "No treble or bull", nextTurnLabel: "60 or less", alive: true, easy: true },
+  open: { mark: "·", label: "Still scoring", alive: true, easy: false },
   hard: { mark: "!", label: "Needs treble or bull", nextTurnLabel: "61 or more", alive: true, easy: false },
   gone: { mark: "–", label: "No out this turn", nextTurnLabel: "No finish", alive: false, easy: false },
   bust: { mark: "×", label: "Bust", alive: false, easy: false },

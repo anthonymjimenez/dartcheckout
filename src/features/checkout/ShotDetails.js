@@ -7,9 +7,9 @@ import { DARTS_PER_TURN } from "../../domain/rules";
 import { learnPath } from "../learn/learnPath";
 import "./ShotDetails.css";
 
-const ShotDetails = ({ score, darts, shots, shot, onPick }) => {
+const ShotDetails = ({ score, darts, shots, shot, onPick, practice = true }) => {
   const range = findRange(score);
-  // Learn asks about two or three darts.
+  // The quiz asks about two or three darts.
   const lessonDarts = darts === 2 && canFinish(score, 2) ? 2 : DARTS_PER_TURN;
 
   return (
@@ -45,9 +45,9 @@ const ShotDetails = ({ score, darts, shots, shot, onPick }) => {
         </details>
       )}
 
-      {canFinish(score, lessonDarts) && (
+      {practice && canFinish(score, lessonDarts) && (
         <Link className="button details__practice" to={learnPath(score, lessonDarts)}>
-          Practice this finish
+          Quiz me on this finish
         </Link>
       )}
     </section>

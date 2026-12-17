@@ -19,6 +19,7 @@
   --ring-green: #17603f;
   --ring-green-dim: #1b4532;
 
+  --open: #c3b393;
   --good: #43b878;
   --hard: #f2c14e;
   --gone: #788490;
@@ -33,6 +34,7 @@
 /* Anything tagged with an outcome gets that outcome's color. */
 [data-outcome="out"],
 [data-outcome="good"] { --outcome: var(--good); }
+[data-outcome="open"] { --outcome: var(--open); }
 [data-outcome="hard"] { --outcome: var(--hard); }
 [data-outcome="gone"] { --outcome: var(--gone); }
 [data-outcome="bust"] { --outcome: var(--bust); }

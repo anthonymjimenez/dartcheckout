@@ -1,0 +1,166 @@
+.checkout.checkout--intro {
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "entry lead lead"
+    "entry example example";
+  row-gap: 20px;
+}
+
+/* Only color changes, so nothing moves when the first digits are typed. */
+.checkout.checkout--intro .score__value {
+  border-bottom-color: var(--cream);
+  background: var(--panel);
+}
+
+.checkout__hint {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.checkout__start {
+  width: 100%;
+}
+
+.intro {
+  grid-area: lead;
+  min-width: 0;
+}
+
+.intro__title {
+  font: 700 46px/1.1 var(--font-display);
+  text-wrap: balance;
+}
+
+.intro__lead {
+  max-width: 38em;
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.example {
+  grid-area: example;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  --board-size: min(370px, max(170px, calc(100dvh - 510px)));
+  --board-number-size: 20px;
+}
+
+.example__title {
+  padding-bottom: 12px;
+  font-size: 17px;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+.example__sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max(var(--board-size), 270px)));
+  gap: 8px 28px;
+}
+
+.example__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding-bottom: 6px;
+}
+
+.example__result strong {
+  font: 700 38px/1.15 var(--font-display);
+}
+
+.example__result span {
+  color: var(--muted);
+  font: 600 23px var(--font-display);
+}
+
+.example__side[data-outcome="good"] .example__result span {
+  color: var(--good);
+}
+
+.example__side[data-outcome="hard"] .example__result span {
+  color: var(--hard);
+}
+
+.example__story {
+  padding: 6px 0 12px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.example__story strong {
+  display: block;
+  color: var(--cream);
+}
+
+.example .legend {
+  justify-content: flex-start;
+}
+
+.example__key {
+  padding: 4px 0 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (min-width: 760px) and (max-height: 820px) {
+  .checkout.checkout--intro { row-gap: 12px; }
+  .intro__title { font-size: 38px; }
+  .intro__lead { padding-top: 4px; font-size: 16px; }
+  .example { padding-top: 10px; }
+  .example__title { padding-bottom: 6px; }
+  .example__result strong { font-size: 30px; }
+  .example__story { padding: 4px 0 8px; font-size: 15px; }
+}
+
+@media (min-width: 760px) and (max-width: 1199px) {
+  .checkout.checkout--intro {
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "entry lead"
+      "entry example";
+  }
+
+  .intro__title { font-size: 36px; }
+  .example__sides { column-gap: 16px; }
+  .example__result span { font-size: 19px; }
+}
+
+@media (max-width: 759px) {
+  .checkout.checkout--intro {
+    grid-template-rows: none;
+    grid-template-areas: "lead" "entry" "example";
+    gap: 14px;
+    padding-top: 16px;
+  }
+
+  .intro__title { font-size: 31px; }
+  .intro__lead { padding-top: 6px; font-size: 15px; }
+
+  .example {
+    padding-top: 12px;
+    --board-size: 210px;
+    --board-number-size: 24px;
+  }
+
+  .example__title { padding-bottom: 8px; font-size: 15px; }
+  .example__sides { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+  .example__story { padding-bottom: 10px; font-size: 14px; }
+  .example .legend { flex-direction: column; align-items: flex-start; }
+  .example__result strong { font-size: 28px; }
+  .example__result span { font-size: 17px; }
+}
+
+/* Always two lines here, so a longer verdict can't push one board down. */
+@media (max-width: 1199px) {
+  .example__result {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

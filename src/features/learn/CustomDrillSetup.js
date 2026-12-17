@@ -57,7 +57,7 @@ const CustomDrillSetup = ({ open, onStart }) => {
         </p>
       )}
       <button type="submit" className="button">
-        Start drill
+        Start quiz
       </button>
     </form>
   );

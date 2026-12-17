@@ -9,6 +9,7 @@ import {
 
 // Score -> recommendations, in display order. Omit types that don't apply.
 // Source: Rick Smith, https://ricksmith.ca/Darts/dartsouts.htm
+// Corrected from the source: the route on 45, and the notes on 33 and 54.
 /** @type {Record<number, import("./shotTypes").Shot[]>} */
 export const CHECKOUTS = {
   // 2-32
@@ -121,10 +122,7 @@ export const CHECKOUTS = {
 
   // 33-60
   33: [
-    practical(
-      "S1-D16",
-      "Option #1 Hitting a S2 leaves a D15. Option #2 Hitting a T6 leaves a D15"
-    ),
+    practical("S1-D16"),
     safety("S17-D8", "Consider if you only have two darts in hand"),
   ],
   34: [practical("D17")],
@@ -184,7 +182,7 @@ export const CHECKOUTS = {
   ],
   45: [
     practical(
-      "S13-D18",
+      "S13-D16",
       "Safety All triples around 13 are safe. 7 or 19 will guarantee a double out"
     ),
     safety("S7/S19-D19 or D13"),
@@ -240,10 +238,7 @@ export const CHECKOUTS = {
   ],
   54: [
     practical("S14-D20"),
-    safety(
-      "S18-D18",
-      "Avoid S18-D18 with 3 darts. T18 will bust. With 2 darts, T18 is good since S4 leaves a safety on the bull."
-    ),
+    safety("S18-D18"),
   ],
   55: [practical("S15-D20")],
   56: [

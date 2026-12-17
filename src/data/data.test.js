@@ -1,9 +1,6 @@
 import { CHECKOUTS } from "./checkouts";
 import { RANGES } from "./ranges";
 
-// Wrong in the source data. Remove an entry here when its data is corrected.
-const KNOWN_BAD_ROUTES = ["45: S13-D18"];
-
 const MULTIPLIER = { S: 1, D: 2, T: 3 };
 
 const dartValue = (dart) => {
@@ -38,5 +35,5 @@ test("every unambiguous route adds up to its score", () => {
       .map(({ route }) => `${score}: ${route}`)
   );
 
-  expect(wrong).toEqual(KNOWN_BAD_ROUTES);
+  expect(wrong).toEqual([]);
 });

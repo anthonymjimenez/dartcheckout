@@ -50,6 +50,6 @@ test("with two darts the advice changes", () => {
   expect(getShots(68, 2)[0].aims).toEqual(["T18"]);
 });
 
-test("45 gets a correct route despite the error in the book", () => {
+test("45 goes S13 D16", () => {
   expect(getShots(45, 3)[0].path).toEqual(["S13", "D16"]);
 });

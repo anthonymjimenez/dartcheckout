@@ -1,0 +1,37 @@
+.keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 20px 16px;
+}
+
+.keypad__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keypad__entry {
+  font: 700 clamp(72px, 14dvh, 120px) / 1 var(--font-display);
+}
+
+.keypad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad__keys button {
+  height: clamp(46px, 8.5dvh, 72px);
+  background: var(--panel);
+  font: 700 32px var(--font-display);
+}
+
+.keypad__keys [data-word] {
+  font-size: 20px;
+}
+
+.keypad__submit {
+  height: 64px;
+  font-size: 26px;
+}

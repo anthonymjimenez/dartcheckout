@@ -1,0 +1,306 @@
+.learn {
+  display: grid;
+  grid-template-columns: 190px minmax(300px, 370px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  grid-template-areas:
+    "ranges question study"
+    "ranges answer study"
+    "ranges browse study"
+    "ranges browse guide";
+  align-items: start;
+  gap: 16px 36px;
+  padding: 26px var(--gutter) 24px;
+}
+
+.ranges {
+  grid-area: ranges;
+  min-width: 0;
+}
+
+.ranges__title {
+  padding-bottom: 12px;
+}
+
+.ranges__list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ranges__list button {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--panel);
+  font: 600 23px var(--font-display);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ranges__list button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.question {
+  grid-area: question;
+  min-width: 0;
+}
+
+.question__prompt {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.question__prompt p {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.question__prompt span {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.question__score {
+  padding: 8px 0 14px;
+  font: 700 150px/1 var(--font-display);
+}
+
+.question__choices {
+  display: flex;
+  gap: 8px;
+}
+
+.question__choices button {
+  flex: 1;
+  min-width: 0;
+  height: 78px;
+  background: var(--panel);
+  font: 700 36px/1 var(--font-display);
+}
+
+.question__choices [data-state="picked"] {
+  border-color: var(--cream);
+}
+
+.question__choices [data-state="answer"] {
+  border-color: var(--felt);
+  background: var(--felt);
+}
+
+.study {
+  grid-area: study;
+  min-width: 0;
+}
+
+.study__pick {
+  --board-size: 410px;
+}
+
+.study__key {
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  --board-size: 410px;
+  --board-number-size: 19px;
+}
+
+.compare--single {
+  grid-template-columns: minmax(0, 410px);
+  justify-content: center;
+}
+
+.compare__heading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title count" "aim count" ". unit";
+  align-items: end;
+  padding-bottom: 6px;
+}
+
+.compare__title {
+  grid-area: title;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.compare__aim,
+.compare__count {
+  font: 700 44px/1.2 var(--font-display);
+  white-space: nowrap;
+}
+
+.compare__aim { grid-area: aim; }
+.compare__count { grid-area: count; color: var(--good); }
+
+.compare__unit {
+  grid-area: unit;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: right;
+}
+
+.answer {
+  grid-area: answer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: 17px;
+}
+
+.answer__title {
+  font: 700 32px/1.2 var(--font-display);
+}
+
+.answer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.learn__browse {
+  grid-area: browse;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.numbers button {
+  width: 46px;
+  color: var(--muted);
+  font: 600 18px var(--font-display);
+}
+
+.numbers button[aria-pressed="true"] {
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.range-guide {
+  grid-area: guide;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.range-guide h2 {
+  padding-bottom: 8px;
+  font: 700 22px var(--font-display);
+}
+
+@media (max-width: 1199px) {
+  .learn {
+    grid-template-columns: minmax(290px, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "ranges ranges"
+      "question study"
+      "answer study"
+      "browse study"
+      "browse guide";
+    gap: 16px 28px;
+  }
+
+  .ranges__title { display: none; }
+
+  .ranges__list {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ranges__list button {
+    height: 44px;
+    padding: 0 12px;
+    font-size: 19px;
+  }
+
+  .compare__aim,
+  .compare__count {
+    font-size: 25px;
+  }
+
+  .compare { gap: 12px; }
+}
+
+@media (max-width: 759px) {
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "ranges" "question" "study" "answer" "browse" "guide";
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  .question {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  .question__score {
+    order: -1;
+    padding: 0;
+    font-size: clamp(64px, 23vw, 92px);
+  }
+
+  .question__prompt {
+    display: block;
+  }
+
+  .question__prompt p {
+    color: var(--cream);
+    font-size: 19px;
+  }
+
+  .question__choices {
+    grid-column: 1 / -1;
+    gap: 6px;
+    padding-top: 12px;
+  }
+
+  .question__choices button {
+    height: 62px;
+    font-size: 26px;
+  }
+
+  .study__pick { --board-size: 300px; }
+  .compare { --board-number-size: 24px; }
+  .compare--single { grid-template-columns: minmax(0, 260px); }
+
+  .compare__heading {
+    grid-template-areas: "title title" "aim count" "unit unit";
+  }
+
+  .compare__title,
+  .compare__unit {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .answer { font-size: 15px; }
+  .answer__title { font-size: 28px; }
+}

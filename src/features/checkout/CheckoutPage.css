@@ -1,0 +1,94 @@
+.checkout {
+  display: grid;
+  /* The side columns give way first, so the board stays big. */
+  grid-template-columns:
+    clamp(300px, 24.3vw, 350px)
+    minmax(0, 1fr)
+    clamp(300px, 25.7vw, 370px);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "entry board strays"
+    "details board strays";
+  gap: 16px 40px;
+  padding: 26px var(--gutter) 24px;
+}
+
+.checkout__entry {
+  grid-area: entry;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.checkout__score {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout__board {
+  grid-area: board;
+  --board-size: min(590px, max(340px, calc(100dvh - 210px)));
+  min-width: 0;
+}
+
+.checkout .strays { grid-area: strays; }
+.checkout .details { grid-area: details; }
+
+@media (min-width: 760px) and (max-width: 1199px) {
+  .checkout {
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "entry board"
+      "strays board"
+      "details board";
+    gap: 20px 28px;
+  }
+}
+
+@media (max-width: 759px) {
+  .checkout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "entry" "board" "strays" "details";
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .checkout__entry { gap: 8px; }
+
+  .checkout__score {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .checkout__score .darts-picker,
+  .checkout__restart {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .checkout__score .darts-picker {
+    gap: 4px;
+  }
+
+  .checkout__score .darts-picker button {
+    min-width: 0;
+    font-size: clamp(12px, 3.9vw, 15px);
+  }
+
+  .checkout__board {
+    --board-size: min(292px, max(230px, 36dvh));
+    --board-number-size: 20px;
+  }
+
+  .checkout__board .board__readout {
+    padding-top: 2px;
+    font-size: 13px;
+  }
+
+  .checkout__board .legend { display: none; }
+}

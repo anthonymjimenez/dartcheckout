@@ -1,0 +1,123 @@
+.strays {
+  min-width: 0;
+}
+
+.strays__count {
+  color: var(--good);
+  font: 700 96px/1.15 var(--font-display);
+  white-space: nowrap;
+}
+
+.strays__text {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.strays__detail {
+  padding: 4px 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.strays__row,
+.strays__group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+}
+
+.strays__row:hover {
+  background: var(--panel);
+}
+
+.strays__mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--outcome);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.strays__dart {
+  width: 88px;
+  font: 700 25px var(--font-display);
+  white-space: nowrap;
+}
+
+.strays__left {
+  flex: 1;
+  color: var(--muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.strays__next {
+  font: 600 24px var(--font-display);
+  white-space: nowrap;
+}
+
+.strays__group p {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.strays__group strong {
+  display: block;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 759px) {
+  .strays__title { display: none; }
+
+  .strays__summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .strays__count { font-size: 34px; line-height: 1; }
+  .strays__text { font-size: 15px; line-height: 1.2; }
+  .strays__detail { padding: 0; font-size: 13px; line-height: 1.2; }
+
+  .strays__list {
+    display: grid;
+    /* Two columns, or one on the narrowest phones. */
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 6px;
+  }
+
+  .strays__row {
+    display: grid;
+    grid-template-columns: 24px auto minmax(0, 1fr);
+    grid-template-areas: "mark dart left" "mark next next";
+    gap: 0 6px;
+    height: 100%;
+    min-height: 50px;
+    padding: 4px 7px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .strays__row .strays__mark { grid-area: mark; }
+  .strays__dart { grid-area: dart; width: auto; font-size: 19px; line-height: 1.1; }
+  .strays__left { grid-area: left; font-size: 14px; }
+  .strays__next { grid-area: next; color: var(--muted); font-size: 17px; line-height: 1.2; }
+  .strays__group { grid-column: 1 / -1; }
+}

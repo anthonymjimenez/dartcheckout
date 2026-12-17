@@ -1,0 +1,42 @@
+/* Bristle board: sisal, score-ring red and green, wire, number-ring black. */
+:root {
+  --ink: #11100e;
+  --panel: #1c1916;
+  --line: #3d352b;
+  --cream: #f2e6cb;
+  --muted: #b3a68e;
+  --felt: #17593d;
+  --red: #a8271f;
+
+  --surround: #080706;
+  --wire: #9c9078;
+  --aim: #fff6df;
+  --sisal-black: #191714;
+  --sisal-cream: #d6c39a;
+  --sisal-cream-dim: #5b5140;
+  --ring-red: #a8271f;
+  --ring-red-dim: #64241f;
+  --ring-green: #17603f;
+  --ring-green-dim: #1b4532;
+
+  --good: #43b878;
+  --hard: #f2c14e;
+  --gone: #788490;
+  --bust: #e8432f;
+
+  --font-display: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --radius: 4px;
+  --gutter: 36px;
+}
+
+/* Anything tagged with an outcome gets that outcome's color. */
+[data-outcome="out"],
+[data-outcome="good"] { --outcome: var(--good); }
+[data-outcome="hard"] { --outcome: var(--hard); }
+[data-outcome="gone"] { --outcome: var(--gone); }
+[data-outcome="bust"] { --outcome: var(--bust); }
+
+@media (max-width: 759px) {
+  :root { --gutter: 16px; }
+}

@@ -1,0 +1,48 @@
+.score__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.score__value {
+  width: 230px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cream);
+  font: 700 132px/1 var(--font-display);
+}
+
+.score__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.score__steps button {
+  width: 52px;
+  height: 52px;
+  background: var(--panel);
+  font-size: 28px;
+}
+
+.score__error {
+  padding-top: 6px;
+  color: var(--hard);
+}
+
+.score--compact .score__caption {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score--compact .score__value {
+  width: auto;
+  min-width: 64px;
+  font-size: clamp(54px, 19vw, 76px);
+}

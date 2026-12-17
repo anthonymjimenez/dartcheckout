@@ -1,0 +1,18 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px var(--gutter);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.about h1 {
+  font: 700 48px/1.1 var(--font-display);
+}
+
+.about a {
+  color: var(--good);
+}

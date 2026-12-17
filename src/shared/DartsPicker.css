@@ -1,0 +1,17 @@
+.darts-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.darts-picker button {
+  flex: 1;
+  color: var(--muted);
+  background: var(--panel);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.darts-picker button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--cream);
+}

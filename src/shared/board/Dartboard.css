@@ -1,0 +1,111 @@
+.board {
+  width: 100%;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.board__face {
+  display: block;
+  width: 100%;
+  max-width: var(--board-size, 560px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.board__face[role="application"] {
+  cursor: crosshair;
+  border-radius: 50%;
+}
+
+/* The focus ring is for keyboard use, not for every tap. */
+.board__face[data-pointed] {
+  outline: none;
+}
+
+.board__surround {
+  fill: var(--surround);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.board__area {
+  stroke: var(--wire);
+  stroke-width: 0.9;
+}
+
+/* At rest the board is in full color. */
+.board__bed--even { fill: var(--sisal-black); }
+.board__bed--odd { fill: var(--sisal-cream); }
+.board__ring--even { fill: var(--ring-red); }
+.board__ring--odd { fill: var(--ring-green); }
+
+/* With an aim, it dims so the strays stand out. */
+.board__face--aimed .board__bed--odd { fill: var(--sisal-cream-dim); }
+.board__face--aimed .board__ring--even { fill: var(--ring-red-dim); }
+.board__face--aimed .board__ring--odd { fill: var(--ring-green-dim); }
+
+.board__face .board__area[data-outcome] { fill: var(--outcome); }
+
+.board__area[data-preview] {
+  stroke: var(--aim);
+  stroke-width: 3;
+}
+
+.board__surround[data-preview] {
+  stroke: var(--aim);
+}
+
+.board__face text {
+  pointer-events: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.board__number {
+  fill: var(--cream);
+  font-size: var(--board-number-size, 17px);
+  font-weight: 600;
+}
+
+.board__leave {
+  fill: var(--ink);
+  font-size: calc(var(--board-number-size, 17px) + 3px);
+  font-weight: 700;
+}
+
+.board__aim {
+  fill: none;
+  stroke: var(--aim);
+  stroke-width: 3.5;
+  pointer-events: none;
+}
+
+.board__dart {
+  pointer-events: none;
+}
+
+.board__dart circle {
+  fill: var(--cream);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.board__dart text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.board__readout {
+  min-height: 24px;
+  padding-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
